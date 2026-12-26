@@ -1,0 +1,6 @@
+{
+  "name": "Student Attendance Portal JWT",
+  "description": "Production-ready Java 21 Spring Boot & Spring Security JWT authentication project with RBAC, input hygiene, batched 60,000-record persistence, MockMvc tests, CI workflow, and interactive security workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

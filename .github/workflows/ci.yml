@@ -1,0 +1,46 @@
+name: CI — Student Attendance Portal JWT
+
+on:
+  push:
+    branches: ["main", "master", "**"]
+  pull_request:
+    branches: ["main", "master"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21 (Temurin) with Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Validate run.sh syntax
+        run: bash -n run.sh
+
+      - name: Run unit, security, and 60,000-record timing tests + package JAR
+        env:
+          SPRING_PROFILES_ACTIVE: test
+        run: mvn -B --no-transfer-progress clean verify
+
+      - name: Upload test reports on completion
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
+          if-no-files-found: ignore

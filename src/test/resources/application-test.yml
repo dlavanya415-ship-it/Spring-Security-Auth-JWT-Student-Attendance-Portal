@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:attendance_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 1000
+        order_inserts: true
+        order_updates: true
+
+app:
+  # Overridden at test runtime via @DynamicPropertySource with SecureRandom bytes.
+  # No secret material is stored in test YAML.
+  jwt:
+    issuer: student-attendance-portal-test
+    token-ttl: 10m
+    clock-skew: 15s
+  attendance:
+    dataset-size: 60000
+    batch-size: 1000
+    max-query-length: 80
+    max-page-size: 100
+    default-page-size: 25
+    seed-on-startup: false
+  budgets:
+    seed-max-millis: 15000
+    query-max-millis: 250
+  cors:
+    allowed-origins: http://localhost:3000
+
+logging:
+  level:
+    root: WARN
+    com.portal.attendance: INFO
